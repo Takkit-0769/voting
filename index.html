@@ -221,7 +221,7 @@ const WORKS = [
   {id:"w08",type:"ppt",slides:18,title:"月影山庄 · 密室委托",desc:"互动推理作品，以雨夜密室案件为主线，引导读者经历案发、疑点排查、嫌疑人分析与真相指认。",interactive:true,ixNote:"含点击触发的推理指认环节，当前为静态预览。"},
   {id:"w09",type:"ppt",slides:12,title:"深海之火 · 海神档案",desc:"介绍奇幻作品中角色的海神身份、艺术家人格与火焰能力体系，呈现浪漫与锋利并存的人设。"},
   {id:"w10",type:"ppt",slides:6,title:"莫欺少年穷 · 炎帝之路",desc:"以四步结构呈现主角从天赋骤失到封号炎帝的修炼历程，涵盖档案、成长、能力与总结。"},
-  {id:"w11",type:"ppt",slides:14,title:"帅是一辈子的事",desc:"以轻松风格解读游戏角色的网络流行文化，穿插语音彩蛋、章节跳转导航与多媒体元素。",interactive:true,ixNote:"含语音彩蛋、页面切换与超链接跳转，当前为静态预览。"},
+  {id:"w11",type:"web",webPath:"assets/html/w11/index.html",title:"帅是一辈子的事",desc:"以轻松风格解读游戏角色的网络流行文化，穿插语音彩蛋、章节跳转导航与多媒体元素的交互网页。"},
   {id:"w12",type:"ppt",slides:7,title:"海贼王 · 船长档案",desc:"以档案形式梳理动漫主角的基础资料、外貌标志、性格特点与能力招式体系。"},
   {id:"w13",type:"ppt",slides:8,title:"孤高的求道者",desc:"介绍格斗游戏经典角色的修行之路、心理转折与三大必杀技，聚焦追求极致的主题。"},
   {id:"w14",type:"web",title:"N109 最高机密档案",desc:"交互式网页作品，模拟加密档案终端，需通过线索输入访问码逐步解锁多层档案内容。"}
@@ -260,13 +260,14 @@ function openDetail(i){
   $("dInfo").innerHTML = `<b>${w.desc}</b>`;
   $("prevBtn").disabled = i===0;
   $("nextBtn").disabled = i===WORKS.length-1;
-  $("dlBtn").href = `assets/original/${w.id}.${w.type==='ppt'?'pptx':'html'}`;
-  $("dlBtn").download = `${w.title}.${w.type==='ppt'?'pptx':'html'}`;
+  const dlExt = w.id==='w11' ? 'zip' : (w.type==='ppt'?'pptx':'html');
+  $("dlBtn").href = `assets/original/${w.id}.${dlExt}`;
+  $("dlBtn").download = `${w.title}.${dlExt}`;
 
   const isWeb = w.type==='web';
   $("slideFrame").style.display = isWeb ? 'none' : 'flex';
   $("frame").style.display = isWeb ? 'block' : 'none';
-  $("frame").src = isWeb ? `assets/html/${w.id}.html` : 'about:blank';
+  $("frame").src = isWeb ? (w.webPath || `assets/html/${w.id}.html`) : 'about:blank';
 
   if(!isWeb){
     $("slideImg").src = `assets/slides/${w.id}/p01.png`;
@@ -326,9 +327,10 @@ function nav(d){
 }
 function downloadSrc(){
   const w=WORKS[current]; if(!w)return;
+  const dlExt = w.id==='w11' ? 'zip' : (w.type==='ppt'?'pptx':'html');
   const a=document.createElement('a');
-  a.href=`assets/original/${w.id}.${w.type==='ppt'?'pptx':'html'}`;
-  a.download=`${w.title}.${w.type==='ppt'?'pptx':'html'}`;
+  a.href=`assets/original/${w.id}.${dlExt}`;
+  a.download=`${w.title}.${dlExt}`;
   a.click();
 }
 document.addEventListener('keydown',e=>{
